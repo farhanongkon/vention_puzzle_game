@@ -1,0 +1,185 @@
+/* Importing a modern font (Poppins) */
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    /* Deep space background */
+    background-color: #121212; 
+}
+
+#game-area {
+    text-align: center;
+    padding: 30px;
+    /* Dark card background */
+    background: #1e1e1e; 
+    /* Subtle glow effect */
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2), 0 10px 30px rgba(0, 0, 0, 0.5); 
+    border-radius: 15px;
+    max-width: 460px; 
+    width: 90%;
+    z-index: 1; 
+    border: 1px solid #333; /* Dark border */
+}
+
+h1 {
+    /* Neon/Electric Blue title */
+    color: #00ffff; 
+    font-weight: 700;
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px rgba(0, 255, 255, 0.5);
+}
+
+#status-bar {
+    margin: 10px 0 20px;
+    padding: 5px 0;
+    font-size: 1.4em;
+    font-weight: 600;
+    /* Green-Blue glow for timer */
+    color: #39ff14; 
+    border-bottom: 2px solid #333;
+}
+
+#puzzle-grid {
+    --image-size: 400px; 
+    --grid-count: 3; 
+    --tile-size: calc(var(--image-size) / var(--grid-count)); 
+
+    width: var(--image-size);
+    height: var(--image-size);
+    margin: 20px auto;
+    /* Heavy border contrast */
+    border: 3px solid #00ffff; 
+    display: grid;
+    grid-template-columns: repeat(var(--grid-count), 1fr);
+    grid-template-rows: repeat(var(--grid-count), 1fr);
+}
+
+.tile {
+    width: var(--tile-size);
+    height: var(--tile-size);
+    cursor: pointer;
+    /* Darker separation between tiles */
+    border: 1px solid rgba(0, 0, 0, 0.7); 
+    box-sizing: border-box; 
+    transition: all 0.1s ease; 
+}
+
+.tile:hover {
+    opacity: 0.95;
+    transform: scale(1.01);
+}
+
+.correct-tile {
+    /* Intentionally empty */
+}
+
+#messages {
+    margin: 20px 0;
+    font-size: 1.3em;
+    min-height: 1.3em;
+    font-weight: 600;
+    /* Bright white or neon accent text */
+    color: #ffffff; 
+}
+
+/* Button Styling */
+#start-button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+    cursor: pointer;
+    /* Primary Action Color (Bright Blue) */
+    background-color: #00ffff; 
+    color: #1e1e1e; /* Dark text for contrast */
+    border: none;
+    border-radius: 8px; 
+    font-weight: 600;
+    transition: background-color 0.2s, transform 0.1s, box-shadow 0.2s;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5); /* Button glow */
+}
+
+#start-button:hover {
+    /* Slightly darker shade on hover */
+    background-color: #00caca;
+    transform: translateY(-1px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+/* ------------------- POPUP STYLES ------------------- */
+
+.modal {
+    display: none; 
+    position: fixed; 
+    z-index: 100; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); /* Darker backdrop */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    /* Darker modal card */
+    background-color: #2a2a2a;
+    padding: 40px;
+    border-radius: 10px;
+    text-align: center;
+    width: 80%;
+    max-width: 400px;
+    /* Glowing border for the pop-up */
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.5), 0 0 10px rgba(255, 0, 0, 0.3); 
+    animation: fadeIn 0.5s;
+    border: 1px solid #555;
+}
+
+#popup-title {
+    font-size: 3em;
+    margin-bottom: 10px;
+    font-weight: 700;
+    text-shadow: 0 0 8px; /* General glow shadow */
+}
+
+.win-title {
+    color: #39ff14; /* Neon Green success color */
+    text-shadow: 0 0 8px rgba(57, 255, 20, 0.8);
+}
+
+.loss-title {
+    color: #ff004c; /* Neon Red failure color */
+    text-shadow: 0 0 8px rgba(255, 0, 76, 0.8);
+}
+
+#popup-message {
+    font-size: 1.5em;
+    color: #eeeeee; /* Light gray text */
+    margin-bottom: 30px;
+}
+
+.modal-content button {
+    padding: 15px 30px;
+    font-size: 1.2em;
+    /* Use primary action color (Neon Blue) */
+    background-color: #00ffff;
+    color: #1e1e1e;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+}
+
+.modal-content button:hover {
+    background-color: #00caca;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.8);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vention Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div id="game-area">
+        <h1>Vention Puzzle Game</h1>
+        <div id="status-bar">
+            <span id="timer">Time: 0:30</span>
+        </div>
+
+        <div id="puzzle-grid">
+            </div>
+
+        <div id="messages">Click **Start** to begin!</div>
+        <button id="start-button" onclick="startGame()">Start</button>
+    </div>
+
+    <div id="result-popup" class="modal">
+        <div class="modal-content">
+            <h2 id="popup-title"></h2>
+            <p id="popup-message"></p>
+            <button id="popup-button" onclick="closePopup()">Play Next Puzzle</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
